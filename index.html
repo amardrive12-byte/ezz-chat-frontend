@@ -280,24 +280,23 @@
                     const bubble = document.createElement('div');
                     bubble.className = `msg-bubble ${isOutgoing ? 'outgoing' : 'incoming'}`;
                     let prefixSenderTag = (isGroupMode && !isOutgoing) ? `<span style="display:block;font-weight:bold;font-size:11px;color:#007bff;margin-bottom:3px;">User: ${msg.senderPhone}</span>` : '';
-                                     if(msg.mediaUrl) {
-                     const fileUrl = `http://localhost:3000${msg.mediaUrl}`;
-                     const lowercaseUrl = msg.mediaUrl.toLowerCase();
-
-                     if(lowercaseUrl.endsWith('.jpg') || lowercaseUrl.endsWith('.jpeg') || lowercaseUrl.endsWith('.png') || lowercaseUrl.endsWith('.gif') || lowercaseUrl.endsWith('.webp')) {
-                         bubble.innerHTML = `
-                             ${prefixSenderTag}
-                             <div style="margin-bottom: 5px; color: inherit; font-size: 13px; font-weight: 500;">${msg.messageText}</div>
-                             <img src="${fileUrl}" alt="Shared Photo" style="max-width: 100%; max-height: 180px; border-radius: 6px; display: block; margin-top: 5px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" onclick="window.open('${fileUrl}', '_blank')">
-                         `;
-                     } else {
-                         bubble.innerHTML = `${prefixSenderTag}${msg.messageText}<br><a href="${fileUrl}" target="_blank">📥 Download Attachment</a>`;
-                     }
-                 } else {
-                     bubble.innerHTML = `${prefixSenderTag}<span></span>`;
-                     bubble.querySelector('span').innerText = msg.messageText;
-                 }
-
+                    
+                    if(msg.mediaUrl) {
+                        const fileUrl = `https://onrender.com${msg.mediaUrl}`;
+                        const lowercaseUrl = msg.mediaUrl.toLowerCase();
+                        if(lowercaseUrl.endsWith('.jpg') || lowercaseUrl.endsWith('.jpeg') || lowercaseUrl.endsWith('.png') || lowercaseUrl.endsWith('.gif') || lowercaseUrl.endsWith('.webp')) {
+                            bubble.innerHTML = `
+                                ${prefixSenderTag}
+                                <div style="margin-bottom: 5px; color: inherit; font-size: 13px; font-weight: 500;">${msg.messageText}</div>
+                                <img src="${fileUrl}" alt="Shared Photo" style="max-width: 100%; max-height: 180px; border-radius: 6px; display: block; margin-top: 5px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" onclick="window.open('${fileUrl}', '_blank')">
+                            `;
+                        } else {
+                            bubble.innerHTML = `${prefixSenderTag}${msg.messageText}<br><a href="${fileUrl}" target="_blank">📥 Download Attachment</a>`;
+                        }
+                    } else {
+                        bubble.innerHTML = `${prefixSenderTag}<span></span>`;
+                        bubble.querySelector('span').innerText = msg.messageText;
+                    }
                     const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                     bubble.innerHTML += `<span class="timestamp-tag">${timeStr}</span>`;
                     timeline.appendChild(bubble);
@@ -331,18 +330,16 @@
             const res = await fetch(`${API_URL}/chat/upload-media`, { method: 'POST', body: packetBody });
             const data = await res.json();
             if(data.success) { alert('Media uploaded successfully!'); syncConversationTimelineLogs(); } else { alert(`Upload Blocked: ${data.error}`); }
-        } catch (err) { alert('Media transfer error.'); }
+        } catch(err) { alert('Media transfer error.'); }
         fileSelector.value = '';
     }
 
-    const standardEmojiArrayFeedList = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','GRID'];
+    const emojis = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕'];
     function toggleEmojiPanelTray(event) {
         if(event) event.stopPropagation();
         const tray = document.getElementById('emojiPanelTray');
         if(tray.classList.contains('hidden')) {
             tray.innerHTML = '';
-            // Populates dynamic emoji arrays
-            const emojis = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕'];
             emojis.forEach(emoji => {
                 const span = document.createElement('span');
                 span.className = 'emoji-item';
